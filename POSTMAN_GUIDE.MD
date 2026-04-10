@@ -29,12 +29,12 @@ Start your backend server:
 
 npm run dev
 🌐 Environment Variables
-Variable	Description
-baseURL	Base API URL (e.g., http://localhost:5000/api
+Variable Description
+baseURL Base API URL (e.g., http://localhost:5000/api
 )
-authToken	JWT token for authentication (auto-saved after login)
-creatorId	Stored after creating a creator
-postId	Stored after creating a post
+authToken JWT token for authentication (auto-saved after login)
+creatorId Stored after creating a creator
+postId Stored after creating a post
 🔎 Why use variables?
 
 Environment variables help avoid hardcoding values and allow easy switching between environments like development, staging, and production.
@@ -52,18 +52,18 @@ Used in all protected requests
 📂 Collection Structure
 Creator's Platform API
 ├── Health
-│   └── Health Check
+│ └── Health Check
 │
 ├── Auth
-│   ├── Register User
-│   └── Login User
+│ ├── Register User
+│ └── Login User
 │
 └── Posts
-    ├── Create Creator
-    ├── Get All Posts
-    ├── Create Post
-    ├── Update Post
-    └── Delete Post
+├── Create Creator
+├── Get All Posts
+├── Create Post
+├── Update Post
+└── Delete Post
 ▶️ Execution Order
 
 Run requests in this order to ensure proper data flow:
@@ -92,38 +92,38 @@ creatorId
 postId
 ✔ Example Test
 pm.test("Status is 200", function () {
-    pm.response.to.have.status(200);
+pm.response.to.have.status(200);
 });
 🔁 Sample Request & Response
 📌 Create Post Request
 POST /content
 {
-  "title": "My First Post",
-  "description": "This is a sample post",
-  "creatorId": "{{creatorId}}"
+"title": "My First Post",
+"description": "This is a sample post",
+"creatorId": "{{creatorId}}"
 }
 📌 Sample Response
 {
-  "success": true,
-  "data": {
-    "id": "123",
-    "title": "My First Post",
-    "description": "This is a sample post"
-  }
+"success": true,
+"data": {
+"id": "123",
+"title": "My First Post",
+"description": "This is a sample post"
+}
 }
 ⚠️ Error Handling
 
 The API handles common errors such as:
 
-Status Code	Meaning
-400	Bad Request
-401	Unauthorized
-404	Not Found
-500	Server Error
+Status Code Meaning
+400 Bad Request
+401 Unauthorized
+404 Not Found
+500 Server Error
 📌 Example Error Response
 {
-  "success": false,
-  "message": "Unauthorized access"
+"success": false,
+"message": "Unauthorized access"
 }
 🛠️ Common Issues & Fixes
 ❌ Token not working
@@ -173,3 +173,5 @@ Automated validation using scripts
 This Postman collection provides a complete workflow for testing the Creator’s Platform API, including authentication and CRUD operations. It ensures reliability through structured requests and automated test validation.
 
 It is designed to be scalable, maintainable, and developer-friendly, making it suitable for real-world production workflows.
+
+This is my project
